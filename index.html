@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>ForexMind-AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 18px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 25px;
+}
+
+.logo {
+  color: #e7bd52;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.status {
+  color: #00d68f;
+  font-size: 12px;
+}
+
+h2 {
+  color: #e7bd52;
+  margin: 20px 0 12px;
+}
+
+.card {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.label {
+  color: #999;
+  font-size: 13px;
+}
+
+.value {
+  font-size: 25px;
+  margin-top: 10px;
+}
+
+.gold {
+  color: #e7bd52;
+}
+
+select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 8px;
+  border: 1px solid #e7bd52;
+  background: #111;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  background: #e7bd52;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #222;
+  color: #e7bd52;
+}
+
+.signal {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  padding: 25px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ForexMind-AI</div>
+  <div class="status">● SYSTEM READY</div>
+</header>
+
+<h2>Trading Dashboard</h2>
+
+<div class="card">
+  <div class="label">AI TRADING ASSISTANT</div>
+  <div class="value gold">Welcome to ForexMind</div>
+  <p style="color:#aaa;margin-top:10px">
+    Intelligent forex analysis. Smarter trading decisions.
+  </p>
+</div>
+
+<h2>Market Selection</h2>
+
+<div class="card">
+  <div class="label">CURRENCY PAIR</div>
+  <select id="pair">
+    <option>EURUSD</option>
+    <option>GBPUSD</option>
+    <option>USDJPY</option>
+    <option>GBPJPY</option>
+    <option>USDCHF</option>
+    <option>AUDUSD</option>
+    <option>USDCAD</option>
+    <option>XAUUSD</option>
+  </select>
+
+  <div class="label" style="margin-top:20px">TRADING STYLE</div>
+  <select id="style">
+    <option>Scalping</option>
+    <option>Day Trading</option>
+  </select>
+
+  <button onclick="analyze()">ANALYZE MARKET</button>
+</div>
+
+<h2>AI Signal Center</h2>
+
+<div class="card">
+  <div class="label">CURRENT SIGNAL</div>
+  <div class="signal gold" id="signal">WAITING</div>
+  <div class="label" id="pairResult">Select a pair to begin</div>
+  <p id="reason" style="margin-top:15px;color:#aaa">
+    Market analysis has not started.
+  </p>
+  <p class="label" style="margin-top:15px">
+    DEMO MODE — SIMULATED SIGNALS
+  </p>
+</div>
+
+<h2>Trading Controls</h2>
+
+<div class="card">
+  <button onclick="start()">START</button>
+  <button class="secondary" onclick="pause()">PAUSE</button>
+  <button class="secondary" onclick="stop()">STOP</button>
+  <p id="controlStatus" class="gold" style="margin-top:15px">
+    Status: Ready
+  </p>
+</div>
+
+<footer>
+  ForexMind-AI © 2026<br>
+  Trade Smart. Trade With Discipline.
+</footer>
+
+<script>
+let running = false;
+
+function analyze() {
+  const pair = document.getElementById("pair").value;
+  const style = document.getElementById("style").value;
+
+  document.getElementById("signal").innerText = "WAIT";
+  document.getElementById("pairResult").innerText =
+    pair + " | " + style;
+
+  document.getElementById("reason").innerText =
+    "No live market data connected yet. A real signal requires market data and confirmation from the trading strategy.";
+
+}
+
+function start() {
+  running = true;
+  document.getElementById("controlStatus").innerText =
+    "Status: Started (demo mode)";
+}
+
+function pause() {
+  running = false;
+  document.getElementById("controlStatus").innerText =
+    "Status: Paused";
+}
+
+function stop() {
+  running = false;
+  document.getElementById("controlStatus").innerText =
+    "Status: Stopped";
+}
+</script>
+
+</body>
+</html>
